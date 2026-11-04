@@ -1,0 +1,37 @@
+.stages {
+  list-style: none;
+  margin: 0;
+  padding: 20px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.stages li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px 5px 6px;
+  color: var(--text);
+}
+
+.stages li.plain {
+  padding: 5px 12px;
+}
+
+.index {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 11px;
+}

@@ -1,0 +1,73 @@
+.scroller {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  min-width: 1000px;
+  height: auto;
+}
+
+.lane {
+  fill: var(--surface);
+}
+
+.laneAlt {
+  fill: var(--bg);
+}
+
+.laneText {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.divider {
+  stroke: var(--border);
+}
+
+.box {
+  fill: var(--surface);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+
+.endBox {
+  fill: var(--secondary-bg);
+  stroke: var(--secondary);
+  stroke-width: 1.5;
+}
+
+.diamond {
+  fill: var(--surface);
+  stroke: var(--secondary);
+  stroke-width: 1.5;
+}
+
+.nodeText {
+  font-family: var(--font-body);
+  font-size: 15px;
+  fill: var(--text);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.arrowHead {
+  fill: var(--muted);
+}
+
+.edgeText {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  fill: var(--secondary);
+}

@@ -1,0 +1,276 @@
+.mapWide {
+  max-width: 1264px;
+  margin: 24px auto 0;
+  padding: 0 var(--gutter);
+}
+
+.fictional {
+  display: inline-block;
+  margin-top: 20px;
+  background: var(--secondary-bg);
+  color: var(--secondary);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.scope {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px 32px;
+  margin-top: 8px;
+}
+
+.miniHead {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 8px 0;
+}
+
+.small {
+  font-size: 15px !important;
+  color: var(--muted);
+}
+
+.details {
+  margin: 16px 0 8px;
+  font-size: 16px;
+}
+
+.details summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.id {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--primary);
+}
+
+.story {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 20px 22px 6px;
+  margin-bottom: 16px;
+}
+
+.storyHead {
+  margin: 0 0 6px !important;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.storyText {
+  font-family: var(--font-heading);
+  font-size: 20px !important;
+  line-height: 1.45 !important;
+}
+
+.criteria li {
+  font-size: 16px;
+}
+
+/* ---------- walkthrough additions ---------- */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.toc a:hover {
+  border-color: var(--primary);
+  text-decoration: none;
+}
+
+.tocNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+.stepHead {
+  margin-top: 56px;
+  scroll-margin-top: 24px;
+}
+
+.stepHead h2 {
+  margin: 6px 0 6px !important;
+}
+
+.stepNum {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 17px !important;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 8px 0 28px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.kpiValue {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--primary);
+}
+
+.kpiLabel {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.barTrack {
+  height: 14px;
+  background: var(--placeholder);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+.barHot {
+  background: var(--secondary);
+}
+
+.barValue {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.insights {
+  display: grid;
+  gap: 10px;
+}
+
+.insight {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.finding {
+  margin: 0 0 6px !important;
+  font-size: 16px !important;
+}
+
+.action {
+  margin: 0 !important;
+  font-size: 15px !important;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.slides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.slide {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #11121f;
+  color: #e8e8f2;
+  border: 1px solid #282b42;
+}
+
+.slideNum {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #e6b45a;
+}
+
+.slideTitle {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.slideText {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #b9bad0;
+}
+
+@media (max-width: 640px) {
+  .barRow {
+    grid-template-columns: minmax(0, 1fr) 4rem;
+  }
+  .barLabel {
+    grid-column: 1 / -1;
+  }
+  .slide {
+    min-height: 0;
+  }
+}
