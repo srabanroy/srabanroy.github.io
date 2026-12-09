@@ -1,4 +1,4 @@
-// Web CV, from Resume_Sraban_Roy.docx. Phone number and visa subclass are deliberately left out of the public version.
+// Web CV, from Sraban_Roy_CV.docx (Dec 2026 LinkedIn version). Phone number and visa subclass are deliberately left out of the public version.
 
 export const cv = {
   name: "Sraban Roy",
@@ -10,7 +10,7 @@ export const cv = {
     { label: "GitHub", value: "github.com/srabanroy", href: "https://github.com/srabanroy" },
   ],
   summary:
-    "Business Analyst with 5+ years of experience delivering enterprise software, ERP and data solutions across healthcare, security, government and technology. Progressed through four roles at SELISE GROUP and now leads business analysis on compliance-critical engagements for global clients including McKesson (Fortune 10 healthcare), DELTAgroup AG (European security, GDPR), Mitsubishi Fuso (Japan) and US Federal Government programmes. Strengths in requirements elicitation, stakeholder workshops, process mapping, user stories, UAT and Agile delivery. Completing a Master of Applied Artificial Intelligence (Business Analytics) at Deakin University.",
+    "Business analyst and consultant with 5+ years delivering enterprise software, ERP and data-compliance solutions for clients in healthcare, security services, automotive and government across the US, Europe and Japan. Led business analysis for a data-compliance programme at McKesson (Fortune 10 healthcare) and coordinated five client teams on a 20-module ERP valued at over CHF 1M for DELTAgroup AG. Studying a Master of Applied Artificial Intelligence (Business Analytics) at Deakin University with High Distinctions in every unit so far, combining BA practice with machine learning and data analytics.",
   skills: [
     {
       group: "Business analysis",
@@ -18,11 +18,11 @@ export const cv = {
     },
     {
       group: "Process and delivery",
-      items: "Process mapping · Workflow diagrams · Agile and Scrum · Sprint planning · Backlog refinement · UAT · Change requests · Risk analysis · Business cases",
+      items: "Process mapping · Workflow diagrams · Agile and Scrum · Sprint planning · Backlog refinement · Release management · Change control · UAT and sign-off · Risk analysis · Business cases and cost-benefit analysis",
     },
     {
       group: "Data and compliance",
-      items: "Data requirements · Data mapping · Business rules · Data governance · Regulatory documentation · GDPR concepts · Audit readiness",
+      items: "Data requirements and mapping · Business rules · Data governance · GDPR and data anonymisation · Audit trails · Logging and alerting requirements · Regulatory documentation",
     },
     {
       group: "Data and AI",
@@ -30,61 +30,57 @@ export const cv = {
     },
     {
       group: "Stakeholders",
-      items: "Discovery workshops · Stakeholder interviews · Client-facing communication · Cross-functional collaboration · Proposals · Presentations and reporting",
+      items: "Discovery workshops · Stakeholder interviews · Multi-team coordination · Conflict resolution · Client-facing presentations · Proposals",
     },
     {
       group: "Tools",
-      items: "Jira · Confluence · Miro · Mural · draw.io · Figma · Trello · SharePoint · Visio · Microsoft 365 · Python · PostgreSQL",
+      items: "SQL · Excel · Jira · Confluence · Miro · Mural · draw.io · Figma · Trello · SharePoint · Visio · Microsoft 365 · Generative AI tools · Python · PostgreSQL",
     },
   ],
   experience: [
     {
+      role: "Business Solutions Consultant (contract)",
+      org: "bracIT Services · Richmond, VA, USA (remote)",
+      period: "Jul 2026 to present",
+      bullets: [
+        "Provide business analysis and delivery support to bracIT client engagements on a contract basis alongside full-time study.",
+        "Delivery manager for Pathfinder Tech's AI-powered product: release management, milestones, cross-functional communication and client-facing solution documentation.",
+      ],
+    },
+    {
       role: "Business Solutions Manager, Lead Business Analyst",
       org: "bracIT Services · Richmond, VA, USA (remote)",
-      period: "Feb 2025 to present",
+      period: "Mar 2025 to Jun 2026",
       bullets: [
-        "Lead requirements engineering across software and data solutions: gathering, analysing, documenting and validating requirements with technical and operational stakeholders.",
-        "Lead BA on a compliance data project for McKesson, translating data handling, classification and audit requirements into business rules and delivery-ready documentation.",
-        "Primary client liaison across IT, operations and compliance teams throughout the delivery lifecycle.",
-        "Prepare BRDs, workflow diagrams and validation materials; support UAT readiness and sign-off in a regulated environment.",
+        "Led business analysis for a data-compliance programme at McKesson (Fortune 10 healthcare, USA and Canada), defining around 20 custom data-connection compliance rules by analysing data-flow patterns.",
+        "Gathered and documented requirements for compliance controls, including a web application firewall, EDP, and a centralised logging and alerting system.",
+        "Primary liaison across client IT, operations and compliance teams; prepared BRDs, workflow diagrams and UAT materials for stakeholder sign-off in a regulated environment.",
+        "Supported US Federal Government IT contract submissions (SBA, GASMAS IT) for client Infospekta: proposals, compliance documentation and procurement responses.",
       ],
     },
     {
-      role: "Delivery Manager",
-      org: "Pathfinder Tech Corporations · Atlanta, GA, USA (remote)",
-      period: "Feb 2025 to present",
-      bullets: [
-        "Coordinate the development lifecycle, release management, milestones and cross-functional communication for an AI-powered product.",
-        "Develop pitch materials and solution documentation that translate technical capability into business value.",
-      ],
-    },
-    {
-      role: "Business Analyst, US Federal Government contracts",
-      org: "Infospekta · Atlanta, GA, USA (remote)",
-      period: "Feb 2025 to present",
-      bullets: ["Support IT contract submissions for US federal programmes (SBA, GASMAS IT): proposals, compliance documentation and procurement-aligned responses."],
-    },
-    {
-      role: "Product Manager → Business Analyst → Senior Business Analyst → Business Consultant",
-      org: "SELISE GROUP · Dhaka, Bangladesh",
+      role: "Product Development Manager → Business Analyst → Senior Business Analyst → Business Consultant",
+      org: "SELISE Digital Platforms · Dhaka, Bangladesh",
       period: "Sep 2022 to Feb 2025",
       bullets: [
-        "Progressed through four roles in under three years.",
-        "Delivered GDPR-aligned requirements for a European security-services ERP (DELTAgroup AG): personnel data handling, audit trails and privacy-aware reporting.",
-        "Facilitated discovery workshops and stakeholder interviews; explained options and delivery impact through process maps, user stories and solution documents.",
-        "Ran sprint planning and backlog management; prepared business cases and cost-benefit analyses for senior stakeholders.",
-        "Created user stories, epics and acceptance criteria for product development and client onboarding; managed scope, change requests and delivery documentation.",
+        "Promoted through four roles in under three years.",
+        "Lead BA on DELTAgroup AG's (Switzerland) 20-module security-services ERP, valued at over CHF 1M, covering HR and payroll, workforce management and scheduling, and a companion mobile app.",
+        "Coordinated five DELTAgroup teams that each owned modules, resolving conflicting requirements and keeping decision and change logs across the programme.",
+        "Delivered GDPR-aligned requirements including personnel-data anonymisation, audit trails and privacy-aware reporting; managed release planning.",
+        "Ran sprint planning and backlog refinement; prepared business cases and cost-benefit analyses for senior stakeholders. The project team won SELISE's Collaboration Excellence Award (2024).",
+        "As Business Consultant, led client discovery and prepared proposals, forecasts and solution materials for digital transformation opportunities.",
+        "Earlier, wrote user stories, epics and acceptance criteria for product development and client onboarding, and managed product scope, change requests and delivery documentation.",
       ],
     },
     {
       role: "Business Analyst",
       org: "Apsis Solutions · Dhaka, Bangladesh",
       period: "Mar 2022 to Aug 2022",
-      bullets: ["Led business process reviews and requirements analysis, delivering actionable insights and ensuring solutions matched business needs."],
+      bullets: ["Led business process reviews and requirements analysis, turning findings into actionable recommendations for stakeholders."],
     },
     {
       role: "Product Manager",
-      org: "Ultravege Technologies · Dhaka, Bangladesh",
+      org: "Ultra Verge Technologies · Dhaka, Bangladesh",
       period: "Jan 2021 to Feb 2022",
       bullets: ["Performed requirements analysis and operational workflow optimisation with cross-functional teams."],
     },
@@ -92,17 +88,17 @@ export const cv = {
   projects: [
     { name: "No-code AI analytics on a live pricing database", detail: "Connected an existing PostgreSQL database to an AI-powered BI platform (read-only JDBC) so analysts can report and forecast by prompting; deterministic queries, data never leaves its source" },
     { name: "Hospital management system MVP", detail: "Product and system design · requirements, feature mapping and user journeys for a 100-bed charity hospital" },
-    { name: "McKesson: healthcare compliance data", detail: "Lead BA · business rules, data mapping, stakeholder coordination and UAT for a compliance tracking and reporting tool" },
-    { name: "DELTAgroup AG: security services ERP", detail: "Senior BA · GDPR-aligned requirements across Swiss and EU jurisdictions" },
+    { name: "McKesson: healthcare data compliance", detail: "Lead BA · around 20 data-connection compliance rules from data-flow analysis; requirements for firewall, logging and alerting controls; UAT and sign-off" },
+    { name: "DELTAgroup AG: security services ERP", detail: "Lead BA · 20-module ERP valued at over CHF 1M, five client teams, GDPR-aligned requirements; Collaboration Excellence Award 2024" },
     { name: "Mitsubishi Fuso: parts tracking and compliance", detail: "BA · traceability, supply chain compliance rules and regulatory reporting specifications" },
     { name: "Heart attack prediction reproduction", detail: "Deakin · reproduced a published model and identified data leakage affecting its headline accuracy" },
   ],
   education: [
     {
-      degree: "Master of Applied Artificial Intelligence (Business Analytics)",
-      org: "Deakin University · Geelong, VIC",
-      period: "In progress",
-      note: "High Distinctions in all units to date, average 90. Machine learning, mathematics for AI, human-aligned AI and professional practice.",
+      degree: "Master of Applied Artificial Intelligence (Professional), Business Analytics",
+      org: "Deakin University · Victoria",
+      period: "Jul 2026 to mid-2028 (expected)",
+      note: "High Distinctions in all units to date, average 90: Machine Learning, Mathematics for AI, Professional Practice and Human-Aligned AI.",
     },
     {
       degree: "Bachelor of Computer Science and Engineering",

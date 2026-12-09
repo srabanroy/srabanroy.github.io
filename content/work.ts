@@ -492,13 +492,13 @@ export const caseStudies: CaseStudy[] = [
     slug: "healthcare-compliance-data",
     category: "professional",
     title: "Healthcare compliance data for a Fortune 10 company",
-    kicker: "Case note · bracIT Services · 2025 to now",
+    kicker: "Case note · bracIT Services · 2025 to 2026",
     summary:
-      "Leading business analysis for McKesson's compliance tracking and reporting tool, so that healthcare data classification, handling and reporting meet regulatory standards across business units.",
+      "Led business analysis for McKesson's data-compliance programme: around 20 custom data-connection compliance rules, and requirements for the controls that enforce and monitor them.",
     meta: [
       { label: "Role", value: "Business Solutions Manager, Lead Business Analyst" },
       { label: "Client", value: "McKesson (Fortune 10 healthcare), USA and Canada" },
-      { label: "Period", value: "February 2025 to present, remote" },
+      { label: "Period", value: "March 2025 to June 2026, remote" },
     ],
     tags: ["requirements engineering", "data governance", "compliance", "uat"],
     sections: [
@@ -509,12 +509,12 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        heading: "What I do",
+        heading: "What I did",
         bullets: [
-          "Translate data handling, classification and audit requirements into clear business rules and delivery-ready documentation.",
-          "Run requirements engineering end to end: gathering, analysing, documenting and validating with technical and operational stakeholders.",
-          "Act as the primary client liaison across IT, operations and compliance teams.",
-          "Prepare BRDs, workflow diagrams, data mapping and validation materials, and support UAT readiness and sign-off.",
+          "Analysed data-flow patterns to define around 20 custom data-connection compliance rules.",
+          "Gathered and documented requirements for the compliance controls: a web application firewall, EDP, and a centralised logging and alerting system.",
+          "Acted as the primary liaison across client IT, operations and compliance teams.",
+          "Prepared BRDs, workflow diagrams and UAT materials for stakeholder sign-off in a regulated environment.",
         ],
       },
       {
@@ -530,21 +530,26 @@ export const caseStudies: CaseStudy[] = [
     slug: "security-services-erp",
     category: "professional",
     title: "GDPR-aligned ERP for a European security services company",
-    kicker: "Case note · SELISE GROUP · 2023 to 2024",
+    kicker: "Case note · SELISE Digital Platforms · 2023 to 2024",
     summary:
-      "Translating a security services company's operational needs into structured ERP requirements, with GDPR-aligned handling of personnel data, audit trails and reporting across Swiss and EU jurisdictions.",
+      "Lead BA on a 20-module security-services ERP valued at over CHF 1M: five client teams, one set of requirements, and GDPR-aligned handling of personnel data across Swiss and EU jurisdictions.",
     meta: [
       { label: "Role", value: "Senior Business Analyst" },
       { label: "Client", value: "DELTAgroup AG, Switzerland" },
       { label: "Period", value: "July 2023 to November 2024" },
     ],
     tags: ["erp", "gdpr", "privacy", "agile"],
+    outcomes: [
+      "20 modules: HR and payroll, workforce management and scheduling, and a companion mobile app",
+      "Five client teams coordinated, each owning its own modules",
+      "Project team won SELISE's Collaboration Excellence Award (2024)",
+    ],
     sections: [
       {
         heading: "What I did",
         bullets: [
-          "Facilitated discovery workshops and stakeholder interviews to understand operational needs across diverse teams.",
-          "Delivered GDPR-aligned requirements covering personnel data handling, audit trails and privacy-aware reporting.",
+          "Coordinated five DELTAgroup teams that each owned modules, resolving conflicting requirements and keeping decision and change logs across the programme.",
+          "Delivered GDPR-aligned requirements including personnel-data anonymisation, audit trails and privacy-aware reporting, and managed release planning.",
           "Explained processes, options and delivery impact through process maps, user stories and solution documentation for technical and non-technical audiences.",
           "Ran sprint planning and backlog management, and prepared business cases and cost-benefit analyses for senior stakeholders.",
         ],
@@ -580,13 +585,13 @@ export const caseStudies: CaseStudy[] = [
     slug: "ai-product-delivery",
     category: "professional",
     title: "Delivering an AI-powered product",
-    kicker: "Case note · Pathfinder Tech · 2025 to now",
+    kicker: "Case note · bracIT Services for Pathfinder Tech · 2026 to now",
     summary:
       "Coordinating the development lifecycle, releases, milestones and cross-functional communication for an AI-powered product, and translating its technical capability into clear business value for clients.",
     meta: [
-      { label: "Role", value: "Delivery Manager" },
-      { label: "Company", value: "Pathfinder Tech Corporations Ltd, Atlanta (remote)" },
-      { label: "Period", value: "February 2025 to present" },
+      { label: "Role", value: "Delivery Manager, as Business Solutions Consultant (contract) at bracIT Services" },
+      { label: "Client", value: "Pathfinder Tech, Atlanta (remote)" },
+      { label: "Period", value: "July 2026 to present" },
     ],
     tags: ["delivery", "release management", "ai product"],
     sections: [
@@ -605,21 +610,21 @@ export const caseStudies: CaseStudy[] = [
     slug: "us-federal-it-contracts",
     category: "professional",
     title: "IT contract submissions for US federal programmes",
-    kicker: "Case note · Infospekta · 2025 to now",
+    kicker: "Case note · bracIT Services for Infospekta · 2025 to 2026",
     summary:
-      "Supporting proposals for US Federal Government IT programmes, including SBA and GASMAS IT, with compliance documentation and responses aligned to procurement requirements.",
+      "Supported proposals for US Federal Government IT programmes, including SBA and GASMAS IT, with compliance documentation and responses aligned to procurement requirements.",
     meta: [
-      { label: "Role", value: "Business Analyst" },
-      { label: "Company", value: "Infospekta, Atlanta (remote)" },
-      { label: "Period", value: "February 2025 to present" },
+      { label: "Role", value: "Lead Business Analyst, bracIT Services" },
+      { label: "Client", value: "Infospekta, Atlanta (remote)" },
+      { label: "Period", value: "2025 to 2026" },
     ],
     tags: ["proposals", "compliance", "government procurement"],
     sections: [
       {
-        heading: "What I do",
+        heading: "What I did",
         bullets: [
-          "Structure proposals and responses against detailed procurement requirements.",
-          "Prepare compliance documentation and check regulatory alignment before submission.",
+          "Structured proposals and responses against detailed procurement requirements.",
+          "Prepared compliance documentation and checked regulatory alignment before submission.",
         ],
       },
     ],

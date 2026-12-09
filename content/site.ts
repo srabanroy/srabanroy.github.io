@@ -84,18 +84,17 @@ export const hero = {
 export const about = {
   lead: "Business analyst turned applied AI builder. I work where complex processes, regulated data and AI meet.",
   paragraphs: [
-    "I lead business analysis for US-based clients, including compliance data work for McKesson, after progressing from product manager to business consultant at SELISE GROUP in under three years. I also freelance. Before that I studied Computer Science and Engineering at North South University, where my undergraduate research was in computer vision and OCR.",
+    "I've led business analysis for US-based clients, including a data-compliance programme for McKesson, after progressing from product development manager to business consultant at SELISE Digital Platforms in under three years. Today I consult on contract alongside my studies. Before that I studied Computer Science and Engineering at North South University, where my undergraduate research was in computer vision and OCR.",
     "Now I'm studying a Master of Applied Artificial Intelligence at Deakin in Geelong. This site is where the two halves meet.",
   ],
 };
 
 export const experience = [
-  { role: "Business Solutions Manager, Lead BA", org: "bracIT Services", period: "2025 to now" },
-  { role: "Delivery Manager", org: "Pathfinder Tech", period: "2025 to now" },
-  { role: "Business Analyst, US federal contracts", org: "Infospekta", period: "2025 to now" },
-  { role: "Product Manager to Business Consultant", org: "SELISE GROUP", period: "2022 to 2025" },
+  { role: "Business Solutions Consultant (contract)", org: "bracIT Services", period: "2026 to now" },
+  { role: "Business Solutions Manager, Lead BA", org: "bracIT Services", period: "2025 to 2026" },
+  { role: "Product Development Manager to Business Consultant", org: "SELISE Digital Platforms", period: "2022 to 2025" },
   { role: "Business Analyst", org: "Apsis Solutions", period: "2022" },
-  { role: "Product Manager", org: "Ultravege Technologies", period: "2021 to 2022" },
+  { role: "Product Manager", org: "Ultra Verge Technologies", period: "2021 to 2022" },
 ];
 
 export const education = [
@@ -103,7 +102,7 @@ export const education = [
   { degree: "BSc in Computer Science and Engineering", org: "North South University", period: "2021" },
 ];
 
-export const tools = ["Jira", "Confluence", "Miro", "Mural", "draw.io", "Figma", "Trello", "Python", "PostgreSQL", "scikit-learn"];
+export const tools = ["SQL", "Excel", "Jira", "Confluence", "Miro", "Mural", "draw.io", "Figma", "Trello", "Python", "PostgreSQL", "scikit-learn"];
 
 // Slugs from content/work.ts
 export const homeWork = {
