@@ -44,6 +44,15 @@ export const metadata: Metadata = {
   },
 };
 import styles from "./page.module.css";
+import chapterStyles from "@/components/chapters/Chapters.module.css";
+import { ChapterMark } from "@/components/chapters/ChapterMark";
+import { ChapterRail } from "@/components/chapters/ChapterRail";
+import { HowTrack } from "@/components/chapters/HowTrack";
+import { chapters } from "@/content/chapters";
+
+function Mark({ i, className }: { i: number; className?: string }) {
+  return <ChapterMark {...chapters[i]} total={chapters.length} className={className} />;
+}
 
 function SectionHead({ id, title, intro, linkLabel, href }: { id: string; title: string; intro?: string; linkLabel?: string; href?: string }) {
   return (
@@ -81,6 +90,7 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
+      <ChapterRail items={chapters} />
       <main id="main">
         {/* Hero */}
         <section className={`container ${styles.hero}`}>
@@ -129,6 +139,7 @@ export default function Home() {
 
         {/* What I do */}
         <section className={`container ${styles.hireSection}`} aria-labelledby="what-i-do">
+          <Mark i={0} />
           <div className={styles.capHead} data-reveal>
             <h2 id="what-i-do" className={styles.hireHeading}>
               {capabilities.heading}
@@ -185,6 +196,7 @@ export default function Home() {
 
         {/* About */}
         <section className={`container ${styles.about}`} aria-labelledby="about">
+          <Mark i={1} className={chapterStyles.chapterFull} />
           <p className={styles.label} id="about">
             About
           </p>
@@ -236,8 +248,14 @@ export default function Home() {
           </ul>
         </section>
 
+        {/* How I work */}
+        <section aria-labelledby="how-i-work">
+          <HowTrack mark={<Mark i={2} />} />
+        </section>
+
         {/* Professional work */}
         <section className={`container ${styles.section}`} aria-labelledby="work">
+          <Mark i={3} />
           <SectionHead id="work" title="Professional work" intro="Short case notes from five years of business analysis and delivery." linkLabel="Full CV" href="/cv" />
           <div className={styles.caseGrid} data-reveal-group>
             {professional.map((c) => (
@@ -346,6 +364,7 @@ export default function Home() {
 
         {/* Research */}
         <section className={`container ${styles.section}`} aria-labelledby="research">
+          <Mark i={4} />
           <div className={styles.research}>
             <div>
               <p className={styles.label}>Research interests</p>

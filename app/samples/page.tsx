@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ProcessMap } from "@/components/ProcessMap";
 import { samples } from "@/content/samples";
 import { pageMeta } from "@/content/seo";
+import { ChapterRail } from "@/components/chapters/ChapterRail";
 import { profile } from "@/content/site";
 import styles from "@/components/Article.module.css";
 import s from "./samples.module.css";
@@ -74,6 +75,7 @@ export default function SamplesPage() {
   return (
     <>
       <SiteHeader />
+      <ChapterRail items={toc.map((t, i) => ({ id: t.id, num: String(i + 1).padStart(2, "0"), name: t.label }))} unit="Step" />
       <main id="main">
         <article>
           <header className={styles.wrap}>

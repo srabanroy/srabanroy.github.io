@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/content/site";
 import { ThemeToggle } from "./ThemeToggle";
+import { IndexMenu } from "./chapters/IndexMenu";
 import styles from "./SiteHeader.module.css";
 
 const nav = [
@@ -26,6 +27,7 @@ export function SiteHeader() {
           ))}
         </ul>
         <div className={styles.actions}>
+          <IndexMenu />
           <ThemeToggle />
           <Link href="/cv" className={styles.contact}>
             View CV
