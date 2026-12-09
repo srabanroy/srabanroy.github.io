@@ -328,3 +328,20 @@
     gap: 2px;
   }
 }
+
+.notFoundList {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  font-size: 17px;
+}
+
+.notFoundList a {
+  font-weight: 600;
+}
+
+.notFoundList span {
+  color: var(--muted);
+}

@@ -1,5 +1,16 @@
+import Link from "next/link";
 import { profile } from "@/content/site";
+import Magnet from "./react-bits/Magnet";
 import styles from "./SiteFooter.module.css";
+
+const siteLinks = [
+  { href: "/#work", label: "Work" },
+  { href: "/samples/", label: "How I work" },
+  { href: "/#projects", label: "AI projects" },
+  { href: "/research/", label: "Research" },
+  { href: "/#journal", label: "Journal" },
+  { href: "/cv/", label: "CV" },
+];
 
 export function SiteFooter() {
   return (
@@ -7,11 +18,22 @@ export function SiteFooter() {
       <div className={styles.row}>
         <div>
           <p className={styles.line}>Have a problem worth solving? Let&apos;s talk.</p>
-          <a href={`mailto:${profile.links.email}`} className={styles.button}>
-            Get in touch
-          </a>
+          <Magnet padding={40} magnetStrength={4} maxOffset={10}>
+            <a href={`mailto:${profile.links.email}`} className={styles.button}>
+              Get in touch
+            </a>
+          </Magnet>
         </div>
-        <ul className={styles.links}>
+        <nav aria-label="Site" className={styles.nav}>
+          <ul className={styles.siteLinks}>
+            {siteLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ul className={styles.links} aria-label="Elsewhere">
           <li>
             <a href={profile.links.github}>GitHub</a>
           </li>

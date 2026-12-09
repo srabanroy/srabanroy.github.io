@@ -3,14 +3,16 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { research } from "@/content/research";
+import { pageMeta } from "@/content/seo";
 import { getCase } from "@/content/work";
 import { profile } from "@/content/site";
 import styles from "@/components/Article.module.css";
 
-export const metadata: Metadata = {
-  title: "Research interests · Sraban Roy",
+export const metadata: Metadata = pageMeta({
+  title: "Research interests",
   description: research.theme,
-};
+  path: "/research/",
+})
 
 export default function ResearchPage() {
   return (

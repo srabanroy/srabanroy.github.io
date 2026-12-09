@@ -4,12 +4,15 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PrintButton } from "@/components/PrintButton";
 import { cv } from "@/content/cv";
+import { pageMeta } from "@/content/seo";
 import styles from "./cv.module.css";
 
-export const metadata: Metadata = {
-  title: "CV · Sraban Roy, Business Analyst",
-  description: cv.summary,
-};
+export const metadata: Metadata = pageMeta({
+  title: "CV",
+  description:
+    "CV of Sraban Roy, AI business consultant and analyst: five years of business analysis, requirements and delivery for clients in North America, Europe and Asia.",
+  path: "/cv/",
+})
 
 export default function CvPage() {
   return (

@@ -52,6 +52,24 @@
   color: var(--primary);
 }
 
+.siteLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px 28px;
+  font-size: 15px;
+}
+
+.siteLinks a {
+  color: var(--text);
+}
+
+.siteLinks a:hover {
+  color: var(--primary);
+}
+
 .copyright {
   margin-top: 48px;
 }

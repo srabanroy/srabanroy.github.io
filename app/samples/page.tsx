@@ -4,14 +4,17 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProcessMap } from "@/components/ProcessMap";
 import { samples } from "@/content/samples";
+import { pageMeta } from "@/content/seo";
 import { profile } from "@/content/site";
 import styles from "@/components/Article.module.css";
 import s from "./samples.module.css";
 
-export const metadata: Metadata = {
-  title: "How I work: an engagement walkthrough · Sraban Roy",
-  description: samples.intro,
-};
+export const metadata: Metadata = pageMeta({
+  title: "How I work: an engagement walkthrough",
+  description:
+    "A full business analysis engagement on a fictional clinic: process data, redesign, requirements, user stories, UAT, traceability and the pitch.",
+  path: "/samples/",
+})
 
 const toc = [
   { id: "problem", label: "Problem" },
@@ -55,7 +58,7 @@ function Table({ columns, rows }: { columns: string[]; rows: string[][] }) {
 
 function Step({ id, n, title, lead }: { id: string; n: string; title: string; lead?: string }) {
   return (
-    <div id={id} className={s.stepHead}>
+    <div id={id} className={s.stepHead} data-reveal>
       <span className={s.stepNum}>{n}</span>
       <h2>{title}</h2>
       {lead && <p className={s.lead}>{lead}</p>}
@@ -117,7 +120,7 @@ export default function SamplesPage() {
 
             <Step id="data" n="02" title="Let the data describe the process" lead="Before redesigning anything, I measure how the current process actually behaves." />
             <p className={s.small}>Source: {d.source}</p>
-            <div className={s.kpis}>
+            <div className={s.kpis} data-reveal-group>
               {d.kpis.map((k) => (
                 <div key={k.label} className={s.kpi}>
                   <span className={s.kpiValue}>{k.value}</span>
@@ -126,7 +129,7 @@ export default function SamplesPage() {
               ))}
             </div>
             <h3 className={s.miniHead}>Median days spent in each step</h3>
-            <div className={s.bars} role="list">
+            <div className={s.bars} role="list" data-reveal-group>
               {d.steps.map((x) => (
                 <div key={x.step} className={s.barRow} role="listitem">
                   <span className={s.barLabel}>{x.step}</span>
@@ -140,7 +143,7 @@ export default function SamplesPage() {
             <h3 className={s.miniHead} style={{ marginTop: 28 }}>
               From finding to fix
             </h3>
-            <div className={s.insights}>
+            <div className={s.insights} data-reveal-group>
               {d.insights.map((x) => (
                 <div key={x.trace} className={s.insight}>
                   <p className={s.finding}>{x.finding}</p>
@@ -197,7 +200,7 @@ export default function SamplesPage() {
           </div>
 
           <div className={s.mapWide}>
-            <ol className={s.slides}>
+            <ol className={s.slides} data-reveal-group>
               {samples.pitch.map((p) => (
                 <li key={p.n} className={s.slide}>
                   <span className={s.slideNum}>{p.n}</span>

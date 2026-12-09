@@ -1,9 +1,13 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeroArt } from "@/components/HeroArt";
 import { Stages } from "@/components/Stages";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
+import ScrollReveal from "@/components/react-bits/ScrollReveal";
+import Magnet from "@/components/react-bits/Magnet";
 import {
   about,
   builds,
@@ -23,11 +27,27 @@ import {
 import { getCase, type CaseStudy } from "@/content/work";
 import { research } from "@/content/research";
 import { formatDate, posts } from "@/content/journal";
+import type { Metadata } from "next";
+import { homeDescription } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: { absolute: "Sraban Roy · AI Business Consultant and Analyst" },
+  description: homeDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Sraban Roy · AI Business Consultant and Analyst",
+    description: homeDescription,
+    url: "/",
+    type: "website",
+    siteName: "Sraban Roy",
+    locale: "en_AU",
+  },
+};
 import styles from "./page.module.css";
 
 function SectionHead({ id, title, intro, linkLabel, href }: { id: string; title: string; intro?: string; linkLabel?: string; href?: string }) {
   return (
-    <div className={styles.sectionHead}>
+    <div className={styles.sectionHead} data-reveal>
       <div>
         <h2 id={id}>{title}</h2>
         {intro && <p className={styles.sectionIntro}>{intro}</p>}
@@ -39,6 +59,12 @@ function SectionHead({ id, title, intro, linkLabel, href }: { id: string; title:
       )}
     </div>
   );
+}
+
+// Numbers like "5+" count up on scroll; anything else (e.g. "HD") stays as text.
+function countAttrs(value: string) {
+  const m = value.match(/^(\d+)(\D*)$/);
+  return m ? { "data-count": m[1], "data-suffix": m[2] } : {};
 }
 
 const cases = (slugs: string[]) => slugs.map(getCase).filter((c): c is CaseStudy => Boolean(c));
@@ -64,9 +90,11 @@ export default function Home() {
             <p className={styles.intro}>{profile.intro}</p>
             <div className={styles.heroActions}>
               <div className={styles.ctas}>
-                <Link href="/cv" className={styles.button}>
-                  View my CV
-                </Link>
+                <Magnet padding={50} magnetStrength={4} maxOffset={10}>
+                  <Link href="/cv" className={styles.button}>
+                    View my CV
+                  </Link>
+                </Magnet>
                 <Link href="/samples" className={styles.buttonSecondary}>
                   See how I work
                 </Link>
@@ -101,15 +129,23 @@ export default function Home() {
 
         {/* What I do */}
         <section className={`container ${styles.hireSection}`} aria-labelledby="what-i-do">
-          <div className={styles.capHead}>
+          <div className={styles.capHead} data-reveal>
             <h2 id="what-i-do" className={styles.hireHeading}>
               {capabilities.heading}
             </h2>
             <p className={styles.sectionIntro}>{capabilities.intro}</p>
           </div>
-          <div className={styles.pillars}>
+          <div className={styles.pillars} data-reveal-group>
             {capabilities.pillars.map((p, i) => (
-              <div key={p.title} className={styles.pillar}>
+              <SpotlightCard
+                key={p.title}
+                className={styles.pillar}
+                spotlightColor="var(--primary)"
+                intensity={0.14}
+                borderGlow={0.55}
+                spotlightSize={280}
+                style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "transparent", "--spotlight-card-shadow": "none" } as CSSProperties}
+              >
                 <span className={styles.pillarNum}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 className={styles.pillarTitle}>{p.title}</h3>
                 <p className={styles.pillarText}>{p.text}</p>
@@ -118,18 +154,18 @@ export default function Home() {
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
-          <dl className={styles.proof}>
+          <dl className={styles.proof} data-reveal-group>
             {capabilities.proof.map((p) => (
               <div key={p.label}>
-                <dt>{p.value}</dt>
+                <dt {...countAttrs(p.value)}>{p.value}</dt>
                 <dd>{p.label}</dd>
               </div>
             ))}
           </dl>
-          <div className={styles.hireCtas}>
+          <div className={styles.hireCtas} data-reveal>
             <Link href="/cv" className={styles.button}>
               View my CV
             </Link>
@@ -153,13 +189,15 @@ export default function Home() {
             About
           </p>
           <div className={styles.aboutBody}>
-            <p className={styles.aboutLead}>{about.lead}</p>
+            <ScrollReveal as="p" containerClassName={styles.aboutLead} enableBlur={false} baseOpacity={0.5} baseRotation={0} stagger={0.06}>
+              {about.lead}
+            </ScrollReveal>
             {about.paragraphs.map((p) => (
               <p key={p.slice(0, 24)} className={styles.muted}>
                 {p}
               </p>
             ))}
-            <div className={styles.timelines}>
+            <div className={styles.timelines} data-reveal>
               <div>
                 <h3 className={styles.miniHead}>Experience</h3>
                 <ul className={styles.timeline}>
@@ -191,7 +229,7 @@ export default function Home() {
         </section>
 
         <section className="container" aria-label="Tools">
-          <ul className={styles.tools}>
+          <ul className={styles.tools} data-reveal>
             {tools.map((t) => (
               <li key={t}>{t}</li>
             ))}
@@ -201,7 +239,7 @@ export default function Home() {
         {/* Professional work */}
         <section className={`container ${styles.section}`} aria-labelledby="work">
           <SectionHead id="work" title="Professional work" intro="Short case notes from five years of business analysis and delivery." linkLabel="Full CV" href="/cv" />
-          <div className={styles.caseGrid}>
+          <div className={styles.caseGrid} data-reveal-group>
             {professional.map((c) => (
               <Link key={c.slug} href={`/work/${c.slug}`} className={styles.caseCard}>
                 <span className="mono">{c.kicker.replace("Case note · ", "")}</span>
@@ -238,7 +276,7 @@ export default function Home() {
         {/* Applied AI and research */}
         <section className={`container ${styles.section}`} aria-labelledby="projects">
           <SectionHead id="projects" title="Applied AI and research" intro="Projects where evaluation and trust mattered as much as the model." />
-          <div className={styles.workGrid}>
+          <div className={styles.workGrid} data-reveal-group>
             <article className={styles.featured}>
               {featured.figure && (
                 <div className={styles.featuredFrame}>
@@ -276,7 +314,7 @@ export default function Home() {
         {/* Builds */}
         <section className={`container ${styles.section}`} aria-labelledby="builds">
           <SectionHead id="builds" title="Builds and coursework" intro="Design, DevOps and data work from my Deakin units and my own R&D." linkLabel="All repositories" href={profile.links.github} />
-          <div className={styles.cardGrid}>
+          <div className={styles.cardGrid} data-reveal-group>
             {builds.map((b) => (
               <article key={b.title} className={styles.card}>
                 <div className={styles.cardMedia}>
@@ -297,7 +335,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <ul className={styles.repos}>
+          <ul className={styles.repos} data-reveal>
             {otherRepos.map((r) => (
               <li key={r.name}>
                 <a href={r.href}>{r.name}</a> <span className="mono">{r.note}</span>
@@ -313,10 +351,10 @@ export default function Home() {
               <p className={styles.label}>Research interests</p>
             </div>
             <div>
-              <h2 id="research" className={styles.researchTheme}>
+              <ScrollReveal as="h2" id="research" containerClassName={styles.researchTheme} enableBlur={false} baseOpacity={0.5} baseRotation={0} stagger={0.05}>
                 {research.theme}
-              </h2>
-              <ol className={styles.questions}>
+              </ScrollReveal>
+              <ol className={styles.questions} data-reveal>
                 {research.questions.slice(0, 3).map((q) => (
                   <li key={q}>{q}</li>
                 ))}
@@ -336,7 +374,7 @@ export default function Home() {
             </h2>
             <p className={`${styles.muted} ${styles.journalIntro}`}>Thoughts on business analysis, AI and the occasional long walk.</p>
           </div>
-          <div className={styles.posts}>
+          <div className={styles.posts} data-reveal-group>
             {latest && (
               <article className={styles.post}>
                 <p className="mono">

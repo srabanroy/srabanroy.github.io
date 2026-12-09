@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { caseStudies, getCase, type CaseFigure } from "@/content/work";
 import styles from "@/components/Article.module.css";
+import { absoluteUrl, authorRef, breadcrumbLd, metaDescription, pageMeta } from "@/content/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCase((await params).slug);
   if (!c) return {};
-  return { title: `${c.title} · Sraban Roy`, description: c.summary, openGraph: { title: c.title, description: c.summary, type: "article" } };
+  return pageMeta({ title: c.title, description: c.summary, path: `/work/${c.slug}/`, type: "article" });
 }
 
 const backLink = {
@@ -27,7 +28,7 @@ const backLink = {
 
 function Figure({ f, priority }: { f: CaseFigure; priority?: boolean }) {
   return (
-    <figure className={styles.figure}>
+    <figure className={styles.figure} data-reveal>
       <div className={`${styles.media} ${f.framed ? styles.framed : ""}`}>
         <Image src={f.src} alt={f.alt} width={f.width} height={f.height} sizes="(max-width: 1000px) 100vw, 1000px" priority={priority} />
       </div>
@@ -44,9 +45,30 @@ export default async function CasePage({ params }: Props) {
   const i = siblings.findIndex((x) => x.slug === c.slug);
   const next = siblings[(i + 1) % siblings.length];
   const back = backLink[c.category];
+  const path = `/work/${c.slug}/`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: c.title,
+        description: metaDescription(c.summary),
+        url: absoluteUrl(path),
+        mainEntityOfPage: absoluteUrl(path),
+        author: authorRef,
+        ...(c.figure ? { image: absoluteUrl(c.figure.src) } : {}),
+      },
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: back.label, path: back.href },
+        { name: c.title, path },
+      ]),
+    ],
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
       <main id="main">
         <article>
@@ -99,7 +121,7 @@ export default async function CasePage({ params }: Props) {
 
           <div className={styles.body}>
             {c.sections.map((s) => (
-              <section key={s.heading}>
+              <section key={s.heading} data-reveal>
                 <h2>{s.heading}</h2>
                 {s.paragraphs?.map((p) => (
                   <p key={p.slice(0, 32)}>{p}</p>
@@ -162,7 +184,7 @@ export default async function CasePage({ params }: Props) {
         </article>
 
         {next && next.slug !== c.slug && (
-          <nav aria-label="More" className={styles.next}>
+          <nav aria-label="More" className={styles.next} data-reveal-group>
             <Link href={`/work/${next.slug}`}>
               <span className="mono">Next</span>
               <span className={styles.nextTitle}>{next.title}</span>

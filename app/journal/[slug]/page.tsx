@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { formatDate, getPost, posts } from "@/content/journal";
 import { getCase } from "@/content/work";
-import { siteUrl } from "@/content/site";
+import { absoluteUrl, authorRef, breadcrumbLd, pageMeta } from "@/content/seo";
 import styles from "@/components/Article.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,17 +17,38 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPost((await params).slug);
   if (!p) return {};
-  return { title: `${p.title} · Sraban Roy`, description: p.excerpt, openGraph: { title: p.title, description: p.excerpt, type: "article" } };
+  return pageMeta({ title: p.title, description: p.excerpt, path: `/journal/${p.slug}/`, type: "article", publishedTime: p.date });
 }
 
 export default async function PostPage({ params }: Props) {
   const p = getPost((await params).slug);
   if (!p) notFound();
   const related = p.related ? getCase(p.related) : undefined;
-  const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${siteUrl}/journal/${p.slug}`)}`;
+  const path = `/journal/${p.slug}/`;
+  const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(absoluteUrl(path))}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: p.title,
+        description: p.excerpt,
+        datePublished: p.date,
+        url: absoluteUrl(path),
+        mainEntityOfPage: absoluteUrl(path),
+        author: authorRef,
+      },
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Journal", path: "/#journal" },
+        { name: p.title, path },
+      ]),
+    ],
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
       <main id="main">
         <article>
@@ -68,7 +89,7 @@ export default async function PostPage({ params }: Props) {
           </div>
         </article>
         {related && (
-          <nav aria-label="Related" className={styles.next}>
+          <nav aria-label="Related" className={styles.next} data-reveal>
             <Link href={`/work/${related.slug}`}>
               <span className="mono">The project behind this post</span>
               <span className={styles.nextTitle}>{related.title}</span>

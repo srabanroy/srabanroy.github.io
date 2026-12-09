@@ -3,7 +3,15 @@
 // Project and case-note details live in content/work.ts; research direction in content/research.ts.
 
 // Set NEXT_PUBLIC_SITE_URL to the live domain when deploying (used for LinkedIn share links and previews).
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://srabanroy.github.io";
+
+// Google Search Console: choose "URL prefix" https://srabanroy.github.io/, pick the "HTML tag" method,
+// and paste only the content="..." value here, e.g. "AbC123...". Then commit and push.
+export const googleSiteVerification = "";
+
+// The home page's search-result description (keep under ~155 characters).
+export const homeDescription =
+  "Sraban Roy is an AI business consultant and analyst in Geelong, Victoria, turning complex processes and regulated data into AI solutions people can trust.";
 
 export const profile = {
   name: "Sraban Roy",
