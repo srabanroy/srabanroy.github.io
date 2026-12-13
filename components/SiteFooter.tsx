@@ -2,7 +2,6 @@ import Link from "next/link";
 import { profile } from "@/content/site";
 import { Venom } from "./blueprint/Venom";
 import styles from "./SiteFooter.module.css";
-import chapterStyles from "./chapters/Chapters.module.css";
 
 const siteLinks = [
   { href: "/#work", label: "Work" },
@@ -47,9 +46,6 @@ export function SiteFooter() {
           </li>
         </ul>
       </div>
-      <p className={chapterStyles.wordmark} aria-hidden="true">
-        {profile.name}
-      </p>
       <p className={`mono ${styles.copyright}`}>
         © {new Date().getFullYear()} {profile.name}
       </p>

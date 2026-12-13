@@ -98,7 +98,7 @@ export const cv = {
       degree: "Master of Applied Artificial Intelligence (Professional), Business Analytics",
       org: "Deakin University · Victoria",
       period: "Jul 2026 to mid-2028 (expected)",
-      note: "High Distinctions in all units to date, average 90: Machine Learning, Mathematics for AI, Professional Practice and Human-Aligned AI.",
+      note: "High Distinctions in all units to date, WAM 90: Machine Learning, Mathematics for AI, Professional Practice and Human-Aligned AI.",
     },
     {
       degree: "Bachelor of Computer Science and Engineering",

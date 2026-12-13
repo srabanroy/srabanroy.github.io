@@ -463,23 +463,6 @@
   font-size: 15px;
 }
 
-/* ---------- footer wordmark ---------- */
-.wordmark {
-  margin: 56px 0 0;
-  font-family: var(--font-heading);
-  font-size: clamp(3.5rem, 15vw, 12rem);
-  line-height: 0.85;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  background: linear-gradient(180deg, var(--text) 0%, color-mix(in srgb, var(--primary) 70%, transparent) 70%, transparent 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  user-select: none;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-}
-
 .chapterFull {
   grid-column: 1 / -1;
   margin-bottom: 0;

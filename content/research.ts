@@ -10,7 +10,7 @@ export const research = {
     "Requirements engineering on compliance-critical work: healthcare data for a Fortune 10 company, GDPR-aligned ERP requirements, and parts traceability for a vehicle manufacturer.",
     "AI on regulated data in practice: a no-code AI analytics layer over a live pricing database, built on deterministic queries and read-only access so results stay reliable and the data stays where it is.",
     "Evaluation and trust: a reproduction study that uncovered data leakage in a published model, and an error analysis of when a price model shouldn't be trusted.",
-    "Postgraduate study in machine learning, mathematics for AI and human-aligned AI at Deakin, with High Distinctions (average 90).",
+    "Postgraduate study in machine learning, mathematics for AI and human-aligned AI at Deakin, with High Distinctions (WAM 90).",
     "Undergraduate research in computer vision and OCR, which showed me how far a working prototype is from a reliable system.",
   ],
   questions: [

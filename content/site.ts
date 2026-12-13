@@ -11,15 +11,15 @@ export const googleSiteVerification = "";
 
 // The home page's search-result description (keep under ~155 characters).
 export const homeDescription =
-  "Sraban Roy is an AI business consultant and analyst in Geelong, Victoria, turning complex processes and regulated data into AI solutions people can trust.";
+  "Sraban Roy is an AI business consultant and analyst in Geelong, Victoria, turning complex processes and regulated data into solutions people can trust.";
 
 export const profile = {
   name: "Sraban Roy",
   role: "AI Business Consultant and Analyst",
   eyebrow: "AI business consultant and analyst · Geelong, Victoria",
-  headline: "Turning complex business problems into AI solutions people can trust.",
+  headline: "Turning complex business problems into solutions people can trust.",
   intro:
-    "I help organisations turn messy processes and regulated data into AI solutions they can rely on. Five years of business analysis and consulting across healthcare, security, government and technology, now backed by a Master of Applied AI at Deakin.",
+    "I help organisations turn messy processes and regulated data into solutions they can rely on, bringing in AI where it genuinely helps. Five years of business analysis and consulting across healthcare, security, government and technology, now backed by a Master of Applied AI at Deakin.",
   links: {
     github: "https://github.com/srabanroy",
     linkedin: "https://www.linkedin.com/in/srabanroy",
@@ -59,7 +59,7 @@ export const capabilities = {
     { value: "5+", label: "years in business analysis and delivery" },
     { value: "3", label: "continents of client work: North America, Europe, Asia" },
     { value: "4", label: "roles in under 3 years at SELISE, from product manager to consultant" },
-    { value: "HD", label: "High Distinctions at Deakin, average 90" },
+    { value: "HD", label: "High Distinctions at Deakin, WAM 90" },
   ],
 };
 
@@ -98,7 +98,7 @@ export const experience = [
 ];
 
 export const education = [
-  { degree: "Master of Applied Artificial Intelligence", org: "Deakin University", period: "High Distinctions · average 90" },
+  { degree: "Master of Applied Artificial Intelligence", org: "Deakin University", period: "High Distinctions · WAM 90" },
   { degree: "BSc in Computer Science and Engineering", org: "North South University", period: "2021" },
 ];
 

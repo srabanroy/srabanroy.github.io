@@ -64,7 +64,8 @@ export const viewport: Viewport = {
 // GitHub Pages can't send headers, so the security policy is set here instead.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  // Next's development mode needs eval for its debugging tools; the built site never allows it.
+  process.env.NODE_ENV === "production" ? "script-src 'self' 'unsafe-inline'" : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
