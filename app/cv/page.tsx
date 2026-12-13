@@ -57,29 +57,50 @@ export default function CvPage() {
           </section>
 
           <section className={styles.section}>
-            <h2>Experience</h2>
-            {cv.experience.map((e) => (
-              <div key={e.role + e.org} className={styles.job}>
+            <h2>Professional experience</h2>
+            {cv.experience.map((c) => (
+              <div key={c.org} className={styles.company}>
                 <div className={styles.jobHead}>
-                  <h3>{e.role}</h3>
-                  <span className={styles.period}>{e.period}</span>
+                  <h3 className={styles.companyName}>
+                    {c.org} <span className={styles.place}>| {c.place}</span>
+                  </h3>
+                  <span className={styles.period}>{c.period}</span>
                 </div>
-                <p className={styles.org}>{e.org}</p>
-                <ul>
-                  {e.bullets.map((b) => (
-                    <li key={b.slice(0, 30)}>{b}</li>
-                  ))}
-                </ul>
+                {c.note && <p className={styles.org}>{c.note}</p>}
+                {c.roles.map((r) => (
+                  <div key={r.role} className={styles.job}>
+                    <div className={styles.jobHead}>
+                      <h4 className={styles.role}>{r.role}</h4>
+                      {r.period && <span className={styles.period}>{r.period}</span>}
+                    </div>
+                    <ul>
+                      {r.bullets.map((b) => (
+                        <li key={b.slice(0, 30)}>{b}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             ))}
           </section>
 
           <section className={styles.section}>
-            <h2>Key projects</h2>
+            <h2>Other client projects</h2>
             <ul className={styles.projects}>
-              {cv.projects.map((p) => (
+              {cv.otherProjects.map((p) => (
                 <li key={p.name}>
-                  <strong>{p.name}</strong> · {p.detail}
+                  <strong>{p.name}</strong> – {p.detail}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={styles.section}>
+            <h2>Academic project</h2>
+            <ul className={styles.projects}>
+              {cv.academic.map((p) => (
+                <li key={p.name}>
+                  <strong>{p.name}</strong> – {p.detail}
                 </li>
               ))}
             </ul>
@@ -94,13 +115,13 @@ export default function CvPage() {
                   <span className={styles.period}>{e.period}</span>
                 </div>
                 <p className={styles.org}>{e.org}</p>
-                <p className={styles.note}>{e.note}</p>
+                {e.note && <p className={styles.note}>{e.note}</p>}
               </div>
             ))}
           </section>
 
           <section className={styles.section}>
-            <h2>Additional</h2>
+            <h2>Additional information</h2>
             <dl className={styles.skills}>
               {cv.additional.map((a) => (
                 <div key={a.label}>

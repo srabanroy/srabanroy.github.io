@@ -221,3 +221,31 @@
     break-after: avoid;
   }
 }
+
+/* company blocks with the roles held there */
+.company {
+  margin-top: 22px;
+}
+
+.company:first-of-type {
+  margin-top: 0;
+}
+
+.companyName {
+  font-size: 18px;
+}
+
+.place {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.company .job {
+  margin-top: 12px;
+}
+
+.role {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
