@@ -11,12 +11,12 @@ export const googleSiteVerification = "";
 
 // The home page's search-result description (keep under ~155 characters).
 export const homeDescription =
-  "Sraban Roy is an AI business consultant and analyst in Geelong, Victoria, turning complex processes and regulated data into solutions people can trust.";
+  "Sraban Roy is an AI business consultant and analyst in Melbourne, Victoria, turning complex processes and regulated data into solutions people can trust.";
 
 export const profile = {
   name: "Sraban Roy",
   role: "AI Business Consultant and Analyst",
-  eyebrow: "AI business consultant and analyst · Geelong, Victoria",
+  eyebrow: "AI business consultant and analyst · Melbourne, Victoria",
   headline: "Turning complex business problems into solutions people can trust.",
   intro:
     "I help organisations turn messy processes and regulated data into solutions they can rely on, bringing in AI where it genuinely helps. Five years of business analysis and consulting across healthcare, security, government and technology, now backed by a Master of Applied AI at Deakin.",
@@ -85,7 +85,7 @@ export const about = {
   lead: "Business analyst turned applied AI builder. I work where complex processes, regulated data and AI meet.",
   paragraphs: [
     "I've led business analysis for US-based clients, including a data-compliance programme for McKesson, after progressing from product development manager to business consultant at SELISE Digital Platforms in under three years. Today I consult on contract alongside my studies. Before that I studied Computer Science and Engineering at North South University, where my undergraduate research was in computer vision and OCR.",
-    "Now I'm studying a Master of Applied Artificial Intelligence at Deakin in Geelong. This site is where the two halves meet.",
+    "Now I'm studying a Master of Applied Artificial Intelligence at Deakin University. This site is where the two halves meet.",
   ],
 };
 

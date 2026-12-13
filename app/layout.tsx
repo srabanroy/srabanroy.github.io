@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   creator: profile.name,
   robots: { index: true, follow: true },
   ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
-  keywords: ["AI business consultant", "Business Analyst", "AI analytics", "requirements engineering", "data governance", "Geelong", "Melbourne", "applied AI"],
+  keywords: ["AI business consultant", "Business Analyst", "AI analytics", "requirements engineering", "data governance", "Melbourne", "applied AI"],
   openGraph: {
     title: `${profile.name} · ${profile.role}`,
     description: homeDescription,
@@ -45,7 +45,7 @@ const personJsonLd = {
       jobTitle: profile.role,
       url: `${siteUrl}/`,
       email: `mailto:${profile.links.email}`,
-      address: { "@type": "PostalAddress", addressLocality: "Geelong", addressRegion: "VIC", addressCountry: "AU" },
+      address: { "@type": "PostalAddress", addressLocality: "Melbourne", addressRegion: "VIC", addressCountry: "AU" },
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "Deakin University" },
         { "@type": "CollegeOrUniversity", name: "North South University" },

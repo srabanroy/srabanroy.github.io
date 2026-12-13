@@ -7,5 +7,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogCard({ kicker: profile.role, title: profile.headline, footer: "Geelong, Victoria" });
+  return ogCard({ kicker: profile.role, title: profile.headline, footer: "Melbourne, Victoria" });
 }
