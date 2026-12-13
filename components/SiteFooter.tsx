@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/content/site";
-import Magnet from "./react-bits/Magnet";
+import { Venom } from "./blueprint/Venom";
 import styles from "./SiteFooter.module.css";
 import chapterStyles from "./chapters/Chapters.module.css";
 
@@ -16,15 +16,11 @@ const siteLinks = [
 export function SiteFooter() {
   return (
     <footer id="contact" className={`no-print container ${styles.footer}`}>
+      <Venom href={`mailto:${profile.links.email}`}>
+        <p className={`grad ${styles.line}`}>Have a process nobody trusts? Let&apos;s take it apart.</p>
+      </Venom>
+      <p className={styles.email}>{profile.links.email}</p>
       <div className={styles.row}>
-        <div>
-          <p className={styles.line}>Have a problem worth solving? Let&apos;s talk.</p>
-          <Magnet padding={40} magnetStrength={4} maxOffset={10}>
-            <a href={`mailto:${profile.links.email}`} className={styles.button}>
-              Get in touch
-            </a>
-          </Magnet>
-        </div>
         <nav aria-label="Site" className={styles.nav}>
           <ul className={styles.siteLinks}>
             {siteLinks.map((l) => (

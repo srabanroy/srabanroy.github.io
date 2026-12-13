@@ -1,65 +1,31 @@
-/* Design tokens: "Teal at night" (see design-theme.md in the project). */
+/* Design tokens: "Blueprint" (see design-theme.md in the project). One dark theme: warm black,
+   one orange accent, Geist throughout. Rules from the AI Design Skills landing page skill. */
 :root {
-  --bg: #faf8f5;
-  --surface: #ffffff;
-  --placeholder: #efebe4;
-  --text: #1c1b19;
-  --muted: #6b6760;
-  --border: #e7e3dc;
-  --primary: #1f6f78;
-  --primary-hover: #185a62;
-  --on-primary: #ffffff;
-  --secondary: #8f5a0e;
-  --secondary-bg: #f6ecd9;
+  --bg: #131209;
+  --surface: #1f1f1f;
+  --placeholder: #272727;
+  --raised: #272727;
+  --text: #f2f0ea;
+  --muted: #a9a69c;
+  --border: rgba(242, 240, 234, 0.12);
+  --primary: #ff6b3d;
+  --primary-hover: #ff8459;
+  --on-primary: #131209;
+  --secondary: #ffb08f;
+  --secondary-bg: #2a1c14;
+  --glass: rgba(19, 18, 9, 0.72);
+  --grad-a: #ffffff;
+  --grad-b: #9b9b9b;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* hero illustration (day) */
-  --art-sky: #e4ecea;
-  --art-far: #c8d8d5;
-  --art-mid: #8fb2b0;
-  --art-near: #3e6f73;
-  --art-front: #1f4b50;
-  --art-sun: #e6b45a;
-  --art-trail: #c47f1e;
-  --art-mess: #6b6760;
-  --art-flagpole: #1c1b19;
-  --art-stars: 0;
-
-  --font-heading: "Newsreader Variable", Georgia, serif;
-  --font-body: "Source Sans 3 Variable", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-heading: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-body: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
 
   --container: 1080px;
   --gutter: 32px;
   --radius-card: 20px;
   --radius-sm: 12px;
-
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --bg: #11121f;
-  --surface: #191b2c;
-  --placeholder: #222439;
-  --text: #e8e8f2;
-  --muted: #9496ad;
-  --border: #282b42;
-  --primary: #5fc7cf;
-  --primary-hover: #7fd6dc;
-  --on-primary: #11121f;
-  --secondary: #e6b45a;
-  --secondary-bg: #3a2c12;
-
-  /* hero illustration (night) */
-  --art-sky: #191b2c;
-  --art-far: #23263d;
-  --art-mid: #1d2f40;
-  --art-near: #15283a;
-  --art-front: #0c1522;
-  --art-sun: #e8e8f2;
-  --art-trail: #e6b45a;
-  --art-mess: #9496ad;
-  --art-flagpole: #e8e8f2;
-  --art-stars: 1;
 
   color-scheme: dark;
 }
@@ -79,18 +45,32 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 200ms ease, color 200ms ease;
+  overflow-x: clip;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   margin: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* the one gradient: hero and closing headings, on the text only */
+.grad {
+  background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 p {
@@ -163,14 +143,18 @@ img {
 }
 
 @media print {
-  :root,
-  :root[data-theme="dark"] {
+  :root {
+    color-scheme: light;
     --bg: #ffffff;
     --surface: #ffffff;
     --text: #111111;
     --muted: #444444;
     --border: #dddddd;
-    --primary: #1f6f78;
+    --primary: #b23a14;
+  }
+  .grad {
+    color: #111111;
+    background: none;
   }
   @page {
     size: A4;

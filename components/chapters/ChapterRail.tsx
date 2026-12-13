@@ -10,6 +10,7 @@ export type RailItem = { id: string; num: string; name: string };
 export function ChapterRail({ items, unit = "Stage" }: { items: RailItem[]; unit?: string }) {
   const [active, setActive] = useState(-1);
   const [progress, setProgress] = useState(0);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     let raf = 0;
@@ -21,6 +22,12 @@ export function ChapterRail({ items, unit = "Stage" }: { items: RailItem[]; unit
         const el = document.getElementById(it.id);
         if (el && el.getBoundingClientRect().top <= line) current = i;
       });
+      // Wide visuals (the project orbit) ask the rail to step aside while they're in the middle of the screen.
+      const h = window.innerHeight;
+      setHidden([...document.querySelectorAll("[data-hide-rail]")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < h * 0.55 && r.bottom > h * 0.45;
+      }));
       setActive(current);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
@@ -43,7 +50,7 @@ export function ChapterRail({ items, unit = "Stage" }: { items: RailItem[]; unit
   return (
     <>
       <div className={`no-print ${styles.topProgress}`} style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
-      <nav aria-label={`${unit}s on this page`} className={`no-print ${styles.rail} ${active >= 0 ? styles.railOn : ""}`}>
+      <nav aria-label={`${unit}s on this page`} className={`no-print ${styles.rail} ${active >= 0 && !hidden ? styles.railOn : ""}`}>
         <p className={styles.railStatus} aria-hidden="true">
           {unit} {current ? current.num : "00"} / {String(items.length).padStart(2, "0")}
         </p>

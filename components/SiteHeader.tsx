@@ -1,21 +1,20 @@
 import Link from "next/link";
 import { profile } from "@/content/site";
-import { ThemeToggle } from "./ThemeToggle";
 import { IndexMenu } from "./chapters/IndexMenu";
 import styles from "./SiteHeader.module.css";
 
 const nav = [
   { href: "/#work", label: "Work" },
-  { href: "/samples", label: "How I work" },
+  { href: "/samples/", label: "How I work" },
   { href: "/#projects", label: "AI projects" },
-  { href: "/research", label: "Research" },
-  { href: "/#journal", label: "Journal" },
+  { href: "/research/", label: "Research" },
 ];
 
+// A compact bar that floats off the top edge, centred and sized to its content, over a blur.
 export function SiteHeader() {
   return (
     <header className={`no-print ${styles.header}`}>
-      <nav aria-label="Main" className={`container ${styles.nav}`}>
+      <nav aria-label="Main" className={styles.pill}>
         <Link href="/" className={styles.brand}>
           {profile.name}
         </Link>
@@ -26,13 +25,10 @@ export function SiteHeader() {
             </li>
           ))}
         </ul>
-        <div className={styles.actions}>
-          <IndexMenu />
-          <ThemeToggle />
-          <Link href="/cv" className={styles.contact}>
-            View CV
-          </Link>
-        </div>
+        <IndexMenu />
+        <Link href="/cv/" className={styles.contact}>
+          View CV
+        </Link>
       </nav>
     </header>
   );

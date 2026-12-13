@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { HeroArt } from "@/components/HeroArt";
+import { BeforeAfter } from "@/components/blueprint/BeforeAfter";
+import { Exploded } from "@/components/blueprint/Exploded";
+import { Orbit, type OrbitItem } from "@/components/blueprint/Orbit";
 import { Stages } from "@/components/Stages";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import ScrollReveal from "@/components/react-bits/ScrollReveal";
@@ -14,7 +16,6 @@ import {
   education,
   experience,
   capabilities,
-  hero,
   homeWork,
   journalPlaceholders,
   otherRepos,
@@ -50,6 +51,19 @@ import { ChapterRail } from "@/components/chapters/ChapterRail";
 import { HowTrack } from "@/components/chapters/HowTrack";
 import { chapters } from "@/content/chapters";
 
+// The nine projects that orbit the "Selected work" headline.
+const orbitPicks: [string, string][] = [
+  ["no-code-ai-analytics", "AI business intelligence"],
+  ["healthcare-compliance-data", "Lead business analysis"],
+  ["security-services-erp", "Privacy by design under GDPR"],
+  ["heart-attack-prediction-reproduction", "Applied AI"],
+  ["sydney-property-price-prediction", "Applied AI"],
+  ["houseshare-design-thinking", "Design thinking"],
+  ["cvindicate-driving-companion", "Undergraduate research"],
+  ["hospital-management-system-mvp", "Product and system design"],
+  ["parts-tracking-compliance", "Traceability"],
+];
+
 function Mark({ i, className }: { i: number; className?: string }) {
   return <ChapterMark {...chapters[i]} total={chapters.length} className={className} />;
 }
@@ -79,13 +93,15 @@ function countAttrs(value: string) {
 const cases = (slugs: string[]) => slugs.map(getCase).filter((c): c is CaseStudy => Boolean(c));
 
 export default function Home() {
-  const hasPhoto = Boolean(hero.photoLight || hero.photoDark);
   const featured = getCase(homeWork.featured)!;
   const aiList = cases(homeWork.aiList);
   const professional = cases(homeWork.professional);
+  const orbitItems: OrbitItem[] = orbitPicks.flatMap(([slug, kind]) => {
+    const c = getCase(slug);
+    return c ? [{ href: `/work/${c.slug}/`, title: c.title, kind, image: c.figure?.src }] : [];
+  });
   const latest = posts[0];
   const showPhotos = photos.length > 0 || show.photosWhenEmpty;
-  const showCaption = hasPhoto || show.heroCaptionPlaceholder;
 
   return (
     <>
@@ -95,7 +111,7 @@ export default function Home() {
         {/* Hero */}
         <section className={`container ${styles.hero}`}>
           <p className={styles.eyebrow}>{profile.eyebrow}</p>
-          <h1 className={styles.headline}>{profile.headline}</h1>
+          <h1 className={`grad ${styles.headline}`}>{profile.headline}</h1>
           <div className={styles.heroRow}>
             <p className={styles.intro}>{profile.intro}</p>
             <div className={styles.heroActions}>
@@ -116,26 +132,9 @@ export default function Home() {
           </div>
         </section>
 
-        <figure className={styles.heroFigure}>
-          <div className={styles.heroMedia}>
-            {hasPhoto ? (
-              <>
-                <Image src={hero.photoLight || hero.photoDark} alt={hero.alt} fill priority sizes="(max-width: 1264px) 100vw, 1200px" className={styles.photoLight} />
-                <Image src={hero.photoDark || hero.photoLight} alt={hero.alt} fill sizes="(max-width: 1264px) 100vw, 1200px" className={styles.photoDark} />
-              </>
-            ) : (
-              <HeroArt title="A tangled line that becomes a clear route over the hills, passing Discover, Analyse, Design and Specify, up to a summit marked Decide" />
-            )}
-          </div>
-          {showCaption && (
-            <figcaption className={`mono ${styles.heroCaption}`}>
-              <span>
-                <span className={styles.amber}>{hero.caption.label}</span> · {hero.caption.place} · {hero.caption.date}
-              </span>
-              <span>From the latest walk post →</span>
-            </figcaption>
-          )}
-        </figure>
+        <div className={`container ${styles.heroBA}`}>
+          <BeforeAfter />
+        </div>
 
         {/* What I do */}
         <section className={`container ${styles.hireSection}`} aria-labelledby="what-i-do">
@@ -253,9 +252,46 @@ export default function Home() {
           <HowTrack mark={<Mark i={2} />} />
         </section>
 
+        {/* Specify: one requirement, taken apart */}
+        <section aria-labelledby="specify-h">
+          <Exploded
+            heading={
+              <>
+                <Mark i={3} />
+                <h2 id="specify-h" className={styles.exHeading}>
+                  One finding, taken apart and put back together.
+                </h2>
+                <p className={styles.sectionIntro}>
+                  From the worked example in <Link href="/samples/">How I work</Link>: a fictional clinic missing its records request deadlines. Every layer traces to the one before it.
+                </p>
+              </>
+            }
+          />
+        </section>
+
+        {/* Selected work, orbiting */}
+        <section className={styles.orbitSection} aria-labelledby="orbit-h">
+          <Orbit
+            items={orbitItems}
+            center={
+              <div className={styles.orbitHead}>
+                <p className="mono">Selected work</p>
+                <h2 id="orbit-h" className={styles.orbitTitle}>
+                  Nine projects,
+                  <br />
+                  one way of working.
+                </h2>
+                <p className={styles.orbitHint}>
+                  <span className={styles.hintWide}>Hover to pause. Scroll to spin.</span>
+                  <span className={styles.hintNarrow}>Swipe to see all nine.</span>
+                </p>
+              </div>
+            }
+          />
+        </section>
+
         {/* Professional work */}
         <section className={`container ${styles.section}`} aria-labelledby="work">
-          <Mark i={3} />
           <SectionHead id="work" title="Professional work" intro="Short case notes from five years of business analysis and delivery." linkLabel="Full CV" href="/cv" />
           <div className={styles.caseGrid} data-reveal-group>
             {professional.map((c) => (

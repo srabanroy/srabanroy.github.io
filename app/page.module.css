@@ -934,3 +934,50 @@
     min-height: 0;
   }
 }
+
+/* ---------- Blueprint additions ---------- */
+.heroBA {
+  margin-top: 48px;
+}
+
+.exHeading {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+.orbitSection {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.orbitHead {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 24px;
+}
+
+.orbitTitle {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+}
+
+.orbitHint {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hintNarrow {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .hintWide {
+    display: none;
+  }
+  .hintNarrow {
+    display: inline;
+  }
+}

@@ -83,9 +83,23 @@ export function MotionLayer() {
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
     document.fonts?.ready.then(refresh).catch(() => {});
+    // Sections that switch to their animated layout after loading (the exploded view, the orbit)
+    // change the page height, so re-measure whenever the page's height settles.
+    let timer = 0;
+    let lastH = document.body.scrollHeight;
+    const ro = new ResizeObserver(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - lastH) < 2) return;
+      lastH = h;
+      clearTimeout(timer);
+      timer = window.setTimeout(refresh, 200);
+    });
+    ro.observe(document.body);
 
     return () => {
       window.removeEventListener("load", refresh);
+      ro.disconnect();
+      clearTimeout(timer);
       mm.revert();
     };
   }, [pathname]);
